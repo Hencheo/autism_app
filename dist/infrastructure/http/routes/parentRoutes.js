@@ -1,0 +1,20 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.parentRouter = void 0;
+const express_1 = require("express");
+const prismaParentRepository_1 = require("../../database/prismaParentRepository");
+const listParents_1 = require("../../../domain/use-cases/parents/listParents");
+const createParent_1 = require("../../../domain/use-cases/parents/createParent");
+const parentController_1 = require("../controllers/parentController");
+const authMiddleware_1 = require("../middleware/authMiddleware");
+const validationMiddleware_1 = require("../middleware/validationMiddleware");
+const parentValidation_1 = require("../../../domain/validations/parentValidation");
+const parentRouter = (0, express_1.Router)();
+exports.parentRouter = parentRouter;
+// Dependency Injection
+const parentRepository = new prismaParentRepository_1.PrismaParentRepository();
+const listParents = new listParents_1.ListParents(parentRepository);
+const createParent = new createParent_1.CreateParent(parentRepository);
+const parentController = new parentController_1.ParentController(listParents, createParent);
+parentRouter.get('/', authMiddleware_1.authenticate, parentController.list);
+parentRouter.post('/', authMiddleware_1.authenticate, (0, validationMiddleware_1.validate)(parentValidation_1.createParentSchema), parentController.create);

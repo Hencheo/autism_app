@@ -1,0 +1,25 @@
+O Projeto:
+O objetivo é construir uma plataforma inclusiva, simples e acessível, que atenda às necessidades específicas de cada tipo de usuário, com funcionalidades essenciais para apoiar no diagnóstico, tratamento e convivência diária.
+
+Funcionalidades do MVP:
+
+Jogos interativos e didáticos voltados para o desenvolvimento de crianças autistas, estimulando o aprendizado de forma divertida e personalizada.
+
+Ferramentas de apoio para pais, com dicas práticas para o dia a dia e recursos para auxiliar no acompanhamento do desenvolvimento e diagnóstico.
+
+Área dedicada para profissionais de saúde (médicos, psicólogos, terapeutas) com controle e gerenciamento de dados clínicos, respeitando a privacidade e as autorizações dos pacientes.
+
+Login e navegação intuitiva, separando as áreas de usuários (pacientes, pais e profissionais) para garantir uma experiência fluida e organizada.
+
+Estrutura escalável, com foco em expansão futura para integrar novos recursos e melhorar a experiência de todos os usuários.
+
+O que estou buscando:
+
+Experiência em desenvolvimento de plataformas mobile ou web (preferencialmente com conhecimento em frameworks modernos e responsivos).
+
+Experiência com o mercado americano, especialmente em UX, design e padrões de usabilidade (idioma inglês e familiaridade com os costumes e demandas locais é um diferencial).
+
+Diferencial importante: ter vivência nos EUA ou contato com profissionais e público americano, podendo ajudar na expansão futura do aplicativo no mercado internacional.
+
+Objetivo do MVP:
+O objetivo desse MVP é apresentar o projeto para investidores e buscar parcerias estratégicas, com o intuito de construir um produto sólido e escalável no futuro.

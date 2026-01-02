@@ -1,0 +1,20 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.clinicalRecordRouter = void 0;
+const express_1 = require("express");
+const prismaClinicalRecordRepository_1 = require("../../database/prismaClinicalRecordRepository");
+const createClinicalRecord_1 = require("../../../domain/use-cases/clinical-records/createClinicalRecord");
+const listClinicalRecords_1 = require("../../../domain/use-cases/clinical-records/listClinicalRecords");
+const clinicalRecordController_1 = require("../controllers/clinicalRecordController");
+const validationMiddleware_1 = require("../middleware/validationMiddleware");
+const clinicalRecordValidation_1 = require("../../../domain/validations/clinicalRecordValidation");
+const authMiddleware_1 = require("../middleware/authMiddleware");
+const clinicalRecordRouter = (0, express_1.Router)();
+exports.clinicalRecordRouter = clinicalRecordRouter;
+// DI
+const clinicalRecordRepository = new prismaClinicalRecordRepository_1.PrismaClinicalRecordRepository();
+const createClinicalRecord = new createClinicalRecord_1.CreateClinicalRecord(clinicalRecordRepository);
+const listClinicalRecords = new listClinicalRecords_1.ListClinicalRecords(clinicalRecordRepository);
+const clinicalRecordController = new clinicalRecordController_1.ClinicalRecordController(createClinicalRecord, listClinicalRecords);
+clinicalRecordRouter.post('/', authMiddleware_1.authenticate, (0, validationMiddleware_1.validate)(clinicalRecordValidation_1.createClinicalRecordSchema), clinicalRecordController.create);
+clinicalRecordRouter.get('/', authMiddleware_1.authenticate, (0, validationMiddleware_1.validate)(clinicalRecordValidation_1.listClinicalRecordsSchema), clinicalRecordController.list);

@@ -1,0 +1,19 @@
+import { z } from 'zod';
+
+export const userRoleSchema = z.enum(['PROFESSIONAL', 'PARENT', 'PATIENT']);
+
+export const registerUserSchema = z.object({
+    body: z.object({
+        email: z.string().email(),
+        password: z.string().min(8),
+        name: z.string().min(1),
+        role: userRoleSchema,
+    }),
+});
+
+export const loginUserSchema = z.object({
+    body: z.object({
+        email: z.string().email(),
+        password: z.string(),
+    }),
+});
